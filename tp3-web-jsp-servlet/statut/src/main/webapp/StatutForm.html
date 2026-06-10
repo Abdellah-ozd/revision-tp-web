@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Formulaire de saisie : envoie les paramètres pNom et pAge
+     à la Servlet StatutServlet (action="statut").
+
+     ARCHITECTURE DU TP3 (mini-MVC) :
+       StatutForm.html (Vue saisie)
+            | http GET pNom, pAge
+            v
+       StatutServlet (Contrôleur : reçoit, calcule, transmet)
+            | forward (côté serveur)
+            v
+       StatutReponse.jsp (Vue résultat : affiche)
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calcul de statut</title>
+</head>
+<body>
+    <h1>Calcul de statut</h1>
+    <form method="GET" action="statut">
+        Nom : <input type="text" name="pNom"> <br><br>
+        Âge : <input type="number" name="pAge"> <br><br>
+        <button type="submit">Calculer</button>
+    </form>
+</body>
+</html>

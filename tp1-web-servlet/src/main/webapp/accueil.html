@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- EXERCICE 6 : formulaire HTML qui envoie les paramètres nom et age
+     à la Servlet ServletAccueil.
+
+     POINT CLÉ : l'attribut name="..." de chaque <input> définit le NOM DU
+     PARAMÈTRE HTTP que la Servlet récupèrera avec getParameter("...").
+     L'attribut action="..." indique l'URL de la Servlet destinataire. -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire d'accueil</title>
+</head>
+<body>
+    <h1>Saisissez vos informations</h1>
+
+    <!-- method="GET" : les paramètres seront visibles dans l'URL
+         (accueil?nom=...&age=...) -->
+    <form method="GET" action="accueil">
+        Nom : <input type="text" name="nom"> <br><br>
+        Âge : <input type="number" name="age"> <br><br>
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <!-- Le même formulaire mais vers la Servlet de calcul du statut -->
+    <h1>Calcul de votre statut</h1>
+    <form method="GET" action="statut">
+        Nom : <input type="text" name="nom"> <br><br>
+        Âge : <input type="number" name="age"> <br><br>
+        <button type="submit">Calculer mon statut</button>
+    </form>
+</body>
+</html>

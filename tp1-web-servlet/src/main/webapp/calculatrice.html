@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- EXERCICE 7 : formulaire d'envoi d'une opération et de deux nombres
+     à la Servlet ServletCalculatrice -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Calculatrice</title>
+</head>
+<body>
+    <h1>Calculatrice</h1>
+
+    <form method="GET" action="calculatrice">
+        Nombre 1 : <input type="text" name="nb1"> <br><br>
+        Nombre 2 : <input type="text" name="nb2">
+        (inutile pour la racine carrée) <br><br>
+
+        Opération :
+        <!-- Liste déroulante : la value sélectionnée devient la valeur
+             du paramètre HTTP "operation" -->
+        <select name="operation">
+            <option value="+">+ (addition)</option>
+            <option value="-">- (soustraction)</option>
+            <option value="*">* (multiplication)</option>
+            <option value="/">/ (division)</option>
+            <option value="pow">puissance</option>
+            <option value="sqrt">racine carrée</option>
+            <option value="%">% (non supportée, pour tester l'erreur)</option>
+        </select> <br><br>
+
+        <button type="submit">Calculer</button>
+    </form>
+
+    <h1>Évaluateur d'expressions (Javaluator)</h1>
+    <form method="GET" action="evaluer">
+        Expression : <input type="text" name="expression"
+                            placeholder="(2+3)*4/5"> <br><br>
+        <button type="submit">Évaluer</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  persistence.xml : fichier de configuration de l'UNITÉ DE PERSISTANCE.
+  Une unité de persistance = une base de données + sa configuration.
+  Emplacement OBLIGATOIRE : META-INF du dossier source (src/main/resources).
+
+  Le NOM de l'unité ("catalogueUnit") est référencé dans le code Java :
+      Persistence.createEntityManagerFactory("catalogueUnit")
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
+
+  <persistence-unit name="catalogueUnit">
+
+    <!-- Le provider = l'implémentation JPA utilisée : ici Hibernate -->
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <!-- Les classes entités gérées par cette unité -->
+    <class>fr.but2.tp5.entites.Produit</class>
+
+    <properties>
+      <!-- Paramètres de connexion JDBC à la base catalogue-bd
+           (créée au préalable dans MySQL Workbench / PHPMyAdmin) -->
+      <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+      <property name="jakarta.persistence.jdbc.url"
+                value="jdbc:mysql://localhost:3306/catalogue-bd?serverTimezone=UTC"/>
+      <property name="jakarta.persistence.jdbc.user" value="root"/>
+      <property name="jakarta.persistence.jdbc.password" value=""/>
+
+      <!-- Dialecte SQL : Hibernate adapte ses requêtes à MySQL -->
+      <property name="hibernate.dialect" value="org.hibernate.dialect.MySQLDialect"/>
+
+      <!-- GÉNÉRATION AUTOMATIQUE DU SCHÉMA (DDL) par l'ORM :
+           - none        : ne rien faire
+           - create      : crée les tables au démarrage (écrase !)
+           - create-drop : crée puis supprime à l'arrêt
+           - update      : met à jour le schéma sans perdre les données
+           "update" est le plus pratique en développement. -->
+      <property name="jakarta.persistence.schema-generation.database.action" value="update"/>
+
+      <!-- Affiche les requêtes SQL générées dans la console : très utile
+           pour COMPRENDRE ce que fait Hibernate (à montrer au prof !) -->
+      <property name="hibernate.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+    </properties>
+  </persistence-unit>
+</persistence>

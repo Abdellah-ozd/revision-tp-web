@@ -1,0 +1,11 @@
+/* EXERCICE 3 : feuille de style de bienvenue.jsp */
+
+/* Le message complet est en bleu */
+.message {
+    color: blue;
+}
+
+/* Les informations personnelles (nom, âge) sont en gras */
+.infoPerso {
+    font-weight: bold;
+}

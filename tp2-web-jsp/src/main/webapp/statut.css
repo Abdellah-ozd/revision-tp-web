@@ -1,0 +1,4 @@
+/* EXERCICE 3 : les données calculées/personnelles sont affichées en gras */
+.calcule {
+    font-weight: bold;
+}

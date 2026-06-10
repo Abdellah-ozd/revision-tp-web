@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- pom.xml : descripteur Maven du projet.
+     Maven gère les dépendances (bibliothèques) et la construction du .war -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>fr.but2</groupId>
+  <artifactId>tp1-web-servlet</artifactId>
+  <version>1.0</version>
+  <!-- packaging "war" = archive web déployable sur Tomcat -->
+  <packaging>war</packaging>
+
+  <properties>
+    <!-- Java 17 comme demandé dans le sujet -->
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <!-- API Servlet 6.0 (Jakarta EE 10, compatible Tomcat 10.1/11).
+         scope "provided" : Tomcat fournit déjà cette bibliothèque à l'exécution,
+         on en a seulement besoin pour COMPILER. -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Javaluator : bibliothèque externe d'évaluation d'expressions
+         arithmétiques (exercice 8 du TP) -->
+    <dependency>
+      <groupId>com.fathzer</groupId>
+      <artifactId>javaluator</artifactId>
+      <version>3.0.3</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>tp1-web-servlet</finalName>
+  </build>
+</project>

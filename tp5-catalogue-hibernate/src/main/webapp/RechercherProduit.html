@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Formulaire de recherche d'un produit par identifiant -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche de produit</title>
+</head>
+<body>
+    <h1>Rechercher un produit par identifiant</h1>
+    <form method="GET" action="gestionProduits">
+        <input type="hidden" name="fonction" value="rechercher">
+
+        Identifiant : <input type="number" name="pId" required> <br><br>
+        <button type="submit">Rechercher</button>
+    </form>
+    <a href="index.html">Retour à l'accueil</a>
+</body>
+</html>

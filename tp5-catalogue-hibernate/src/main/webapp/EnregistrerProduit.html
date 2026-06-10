@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Formulaire d'enregistrement d'un nouveau produit.
+     POINT CLÉ DU SUJET : le champ CACHÉ "fonction" indique à la Servlet
+     l'opération demandée. L'utilisateur ne le voit pas, mais il est bien
+     envoyé comme paramètre HTTP. -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Nouveau produit</title>
+</head>
+<body>
+    <h1>Enregistrer un nouveau produit</h1>
+    <form method="POST" action="gestionProduits">
+        <!-- Paramètre caché : la valeur de la fonction demandée -->
+        <input type="hidden" name="fonction" value="enregistrer">
+
+        Nom du produit : <input type="text" name="pNom" required> <br><br>
+        <button type="submit">Enregistrer</button>
+    </form>
+    <a href="index.html">Retour à l'accueil</a>
+</body>
+</html>
